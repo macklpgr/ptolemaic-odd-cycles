@@ -1,0 +1,52 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+8682944c8a676336ddf9e2892d1579bab5da0301a83949d43cd52f0a9b95b07f Ptolemy/Fraction.lean
+267a68d73eb62092e571d02cb9e63378dfbae201df9803f7345d07921d310f58 Ptolemy/Windows.lean
+d9429e93b5966e1cc51d469078b802d738fe266beb0907f4d6d6f4c501d60a51 Ptolemy/Scalar.lean
+933603a92fc1e4c074ec8af01ba32adb293631d6b2cb3b2f6e44d12bfa3f564a Ptolemy/Bounds.lean
+08e5eaf71b8fa5fa29adb259a1a39671f0c93c420af655082274d3028712db1b Ptolemy/Geometry.lean
+b10c8bcf8dc941c7516efd34efa73aa1cf3fe39a93fe7adde25238e2ae7b1cf7 Ptolemy/Blocks.lean
+ac240e53198919de7cb82c4294d9772b9d7d15f723fea5e6d28038841772e295 Ptolemy/Large.lean
+3143a7363dd2a05712f6504448b4b4d1e15a6f7e143096f2c585af47eb92ffd3 Ptolemy/Det.lean
+526dc9eaaa258721e502461ac1a8beda3921779328afbcfc5f83a5f1c852a314 Ptolemy/Small.lean
+fe34ec53fb411cccd3448ab9d82fae12f13a39b6b2b3a29dcf16f5b8874fdfdb Ptolemy/Partition.lean
+4564aa32115073ba0b582bb43cb0fb1d30ea0998bf9bec194ccaba4bc6caac92 Ptolemy/Cut.lean
+a8f44ed05db03de4a41a155b37fe4130f7f9429eb6b3cc79698a2f5c1fae3c63 Ptolemy/Laws.lean
+9251706ffd499e37a4718e1c68421dd941717d7b9480a5e2e86777bc5a46aa76 Ptolemy/Exclusion.lean
+dee7bf80e0700f04b350b34def6fb279612fb1470707fccc3d1b166401a915e9 Ptolemy/Counts.lean
+16d593af0f054a60fcab5398debe4e2518d4754bedefc5800b64aa2435de7081 Ptolemy/Transfer.lean
+597097230b5da16a78dbc958c72bae00147b558c778f787da93b99cf3b87592b Ptolemy/Refined.lean
+4545958d867f206bb6d1407ba7694105cb779b25540772975e8d1fc8ffb51957 Ptolemy/Intermediate.lean
+0106c754b0e8ceb8e2c76b1b6c483b2df63b1a28b35fdb13b2bcdcb50f001987 Ptolemy/Five.lean
+1df62a2ffcb1361c882505e1b484004d1e1b886e948e8077d3e866428f2e6292 Ptolemy/Reduction.lean
+c7335aabd8ce129f5d164b6f3ada4261cfbcc39620bc5553df4ce8f2b094fbfd Ptolemy/Equality.lean
+4a14b7c2a8101c849025d8ffe392a6b84a085c5545c4c7216c2e0ae00a6f3541 Ptolemy/Sampling.lean
+7305bcaa814e766ce2b287f63b1904d65abf4929bfae4871133d98d4d9d32881 Ptolemy/Inequality.lean
+f8afe89043ee40527e94a6d6bd346a8ab4ab47dd89c66bd9c2d4d65d2d961852 Ptolemy/Rigidity.lean
+4125c7137c9781da065b8f87a04db61a94e435285932cac60dc7d5ccab455fe6 Ptolemy/Tripod.lean
+ed22396babf38a2c13929ef0995e3dacdd4a25289c7ad06375febe8bd9e9accb Ptolemy/Maximum.lean
+5596b0f5b895a8bd3eaf644a12782984c8e59392aae608a0eb631c151a9f916e Ptolemy/Example.lean
+b96ca3a7527d44d98982fa884f518145c57fe7ea604e74ac430f6fbde75d7321 Ptolemy.lean
+'Ptolemy.Table.end_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Large.checked' does not depend on any axioms
+'Ptolemy.Det.at3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Det.at4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Det.at5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Det.at6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Det.at7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Partition.checked' does not depend on any axioms
+'Ptolemy.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.leaf_counts' does not depend on any axioms
+'Ptolemy.large_peak' does not depend on any axioms
+'Ptolemy.Block.Positive.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Block.Positive.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Block.Positive.no_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Table.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Display.site_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Table.maximum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.Table.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ptolemy.odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+4 with no axioms
+284 with Classical.choice, Quot.sound, propext
+Checked 27 modules and 288 named lemmas and theorems.

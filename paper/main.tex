@@ -1,0 +1,902 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=595bp,paperheight=842bp,left=66bp,right=66bp,top=65bp,bottom=65bp,headheight=16pt,headsep=18pt]{geometry}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz,hyperref}
+\renewcommand{\sfdefault}{lmss}
+\definecolor{ink}{gray}{0}
+\definecolor{charcoal}{gray}{0.15}
+\definecolor{muted}{gray}{0.32}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=charcoal,linkcolor=charcoal,citecolor=charcoal,
+ pdftitle={Odd cycle complements in Ptolemaic spaces},
+ pdfauthor={Mack Grenfell},pdfsubject={Sharp distance inequalities for odd cyclic lists}}
+\pagestyle{myheadings}
+\markright{\small\sffamily\color{muted}Odd cycle complements in Ptolemaic spaces\hfill Mack Grenfell\qquad}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newcommand{\head}[1]{\clearpage\section{#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{\color{charcoal}#1}\enspace}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\Cc}{\overline{C}}
+
+\newcommand{\pp}{\mathcal P}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.045}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+ {-2ex \@plus -.3ex \@minus -.2ex}{1.45ex \@plus.2ex}%
+ {\normalfont\Large\bfseries\color{charcoal}}}
+\makeatother
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\thispagestyle{plain}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{22.5}{26}\selectfont\bfseries Odd cycle complements in Ptolemaic spaces\par}
+\vspace{7pt}
+{\large Mack Grenfell\hfill{\small\color{muted}17 December 2026}\par}
+\vspace{10pt}
+{\small\textbf{Abstract.}
+We compute the Ptolemaic relaxation for the complement of every odd cycle
+of length $2m+1\ge5$ and classify equality. Tomar's distinguished-label laws
+can all fail on four Ptolemaic sites. We select a consecutive block by its internal distance sum
+and transfer mass from it to the opposite block. At perimeter two,
+if the sum of all pairwise distances is $m(m+1)-\delta$ with
+$0\le\delta\le10^{-5}$, two consecutive blocks of $m$ labels can be
+made constant at total cost at most $\sqrt{\delta/2}$. This bound
+is sharp for each $m$ and $\delta$ in this range.\par}
+\endgroup
+
+\section{The sharp bound}\label{sec:main}
+Let $n=2m+1$, $m\ge2$. Consider a cyclic list in a pseudometric space,
+indexed by $\mathbb Z/n$, with distances $d_{ij}$. Repetitions are
+allowed. We identify points at zero distance and call the resulting
+points \emph{sites}. The list is \emph{Ptolemaic} if, for every ordered
+quadruple,
+\[
+ d_{ab}d_{ce}\le d_{ac}d_{be}+d_{ae}d_{bc}.
+\]
+Write $S=\sum_i d_{i,i+1}$, $D=\sum_{i<j}d_{ij}$ and $E=D-S$.
+Thus $E$ sums the distances on the edges of $\Cc_n$. For a probability
+vector $\pi$ on the labels, set
+\[
+ Q(\pi)=4\sum_{i<j}\pi_i\pi_jd_{ij},\qquad C=\max_{\pi}Q(\pi).
+\]
+Here $Q$ is twice the expected distance between two independent samples
+with law $\pi$.
+
+\begin{theorem}\label{th:main}
+Every Ptolemaic list as above satisfies
+\begin{equation}\label{eq:main}
+ E\le K C,\qquad K=\frac{(m-1)(2m+3)^2}{4(m+1)}.
+\end{equation}
+For $S>0$ equality holds precisely when, up to a cyclic shift, the list
+is $A^m B^m Z$ on three distinct sites with distances in the ratio
+\[
+ d(A,B):d(A,Z):d(B,Z)=(2m+1):(m+1):(m+1).
+\]
+On that triangle the maximisers of $Q$ have exactly the site masses
+$(m+1,m+1,1)/(2m+3)$.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\coordinate (a) at (0,0);
+\coordinate (b) at (17,0);
+\coordinate (z) at (8.5,{sqrt(8.75)});
+\draw[line width=.8pt] (a)--node[above left=0pt,font=\small]{$9$}(z)
+ --node[above right=0pt,font=\small]{$9$}(b)--node[below=1pt,font=\small]{$17$}(a);
+\foreach \u in {a,b,z}{\fill (\u) circle (2.1pt);}
+\node[left=4pt] at (a){$A^8$};
+\node[right=4pt] at (b){$B^8$};
+\node[above=2pt] at (z){$Z$};
+\end{tikzpicture}\\[-1pt]
+{\small\color{muted}The equality triangle for seventeen labels, drawn to scale.
+Here $E/C=2527/36$.}
+\end{center}
+
+\noindent In Tomar's notation \cite{Tomar}, this says
+$\kappa_{\rm P}(\Cc_{2m+1})=L_m$. For unrestricted pseudometrics the
+optimum is larger by $(m-1)/(2m(m+1))$ \cite[Proposition 8.11]{Tomar}.
+
+\head{Three sampling laws}\label{sec:laws}
+Tomar \cite[\S\S8.3 and 10.2]{Tomar} identified the constant $L_m$,
+the partition into arcs of sizes $m,m,1$ and the attaining tripod.
+His Theorems 8.6 and 8.12 give the Ptolemaic bound through $n=15$.
+For $\Cc_5\cong C_5$, Jiang \cite[Theorem 3.1]{Jiang} also classified
+equality, as did Wang, Cao, Li and Gao \cite[Proposition 18]{Wang}
+after relabelling. For every $m$, their Theorem 8 and
+Tomar's Proposition 8.10 give the bound on at most five sites.
+
+The geometric assertion of Tomar's Conjecture 10.3 concerns
+$\CAT$ spaces. They satisfy Ptolemy's inequality \cite{FLS}.
+The sharp bound and equality in that setting follow from
+\cite[Theorem 1]{CAT}, using the laws in \cite[\S10.2]{Tomar}
+which give one label mass $1/(2m+3)$ and divide the rest equally.
+Section~\ref{sec:equal} gives Ptolemaic lists on which every one of
+those laws fails. Our result is metric and requires no assumptions
+on tensor rank. For the related problem with a bound on the number
+of sites see \cite{Sites}. Since three sites attain \eqref{eq:main},
+the Ptolemaic optimum is unchanged by any cap of at least three.
+
+\lead{Choosing the block.}
+If $S=0$, all distances vanish by the triangle inequality. Otherwise
+scale to $S=2$. For an interval $I$ of labels let $W_I$ sum the
+distances on its unordered pairs. Choose $m$ consecutive labels $A$
+minimising $W_A$. In cyclic order write the list as $i,A,j,B$,
+so $|B|=m-1$. From now on $A,B$ denote intervals of labels.
+Put
+\[
+ h=\frac{W_A}{m(m-1)},\qquad
+ \lambda=\frac{m+1}{m-1}\,h.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.77cm]
+\draw[thick] (-5,0)--(-3.7,.9)--(3.7,.9)--(5,0);
+\draw[thick] (-5,0)--(-3.25,-.9)--(3.25,-.9)--(5,0);
+\foreach \i in {-5,5}{\fill (\i,0) circle (2.1pt);}
+\foreach \i in {0,...,7}{\fill ({-3.7+7.4*\i/7},.9) circle (1.55pt);}
+\foreach \i in {0,...,6}{\fill ({-3.25+6.5*\i/6},-.9) circle (1.55pt);}
+\node[left=3pt] at (-5,0) {$i$}; \node[right=3pt] at (5,0) {$j$};
+\node[above=3pt] at (0,.9){$A\quad(m\text{ labels})$};
+\node[below=3pt] at (0,-.9){$B\quad(m-1\text{ labels})$};
+\draw[muted,densely dashed] (-4.85,0)--(4.85,0);
+\node[fill=white,inner sep=3pt] at (0,0){$d=d_{ij}$};
+\node[below=2pt,fill=white,inner sep=1pt] at (-2.3,.76) {$P$};
+\node[above=2pt,fill=white,inner sep=1pt] at (-2.3,-.76) {$T$};
+\end{tikzpicture}
+\end{center}
+
+\noindent For $0\le r<1$, define $\pi_r$ by giving the four parts the
+following total weights, distributed uniformly within each part, and
+dividing by $2m+3$.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+i&A&j&B\\ \hline
+1&m+1-r&1&m+r
+\end{array}
+\]
+Thus $\pi_\lambda$ moves weight $\lambda$ from $A$ to $B$ relative
+to $\pi_0$. The third law $\pi_{\rm unif}$ is uniform on all $n$ labels.
+
+\begin{prop}\label{prop:three}
+For every minimising interval $A$, $0\le\lambda<1$ and
+\[
+ E\le K\max\{Q(\pi_{\rm unif}),Q(\pi_0),Q(\pi_\lambda)\}.
+\]
+If $W_A>0$, the inequality is strict.
+\end{prop}
+
+\noindent We prove the proposition in Sections~\ref{sec:path}--\ref{sec:algebra}.
+The proof assumes that all three laws give $KQ\le E$ and forces
+both interiors to be constant. Only the equality classification in
+Theorem~\ref{th:main} needs optimality over all laws.
+
+All uses of Ptolemy in the proposition involve the same two labels
+$i,j$. In particular, it suffices for \eqref{eq:main} to check the four-point condition
+on quadruples containing both labels immediately outside a single
+minimising block.
+
+\head{What the transfer cancels}\label{sec:path}
+Set $x=1/m$, $\gamma=1-x$ and $\ell=(1+x)/\gamma$. Write
+\[
+ a=\frac{W_A}{m^2}=\gamma h,\quad y=\frac{W_B}{(m-1)^2},\quad
+ X=\av_{v\in A,\,w\in B}d_{vw},\quad
+ u=(m+1)a-(m-1)y .
+\]
+Two consequences of the choice of $A$ will be used. First,
+\begin{equation}\label{eq:average}
+ h\le h_0:=\frac{1+x}{3(2+x)},\qquad
+ \lambda=\ell h\le 3/5 .
+\end{equation}
+Indeed a path of $j$ edges within a block occurs in $m-j$ of the
+blocks. Its length summed over starts is $2j$. Thus
+$nW_A\le2\sum_{j=1}^{m-1}j(m-j)=m(m^2-1)/3$.
+Second, either end has mean distance to $B$ at least
+\begin{equation}\label{eq:t}
+ t:=\frac{W_A-W_B}{m-1}=u+xh\le mh ,
+\end{equation}
+by testing the interval consisting of that end and $B$.
+
+Let $P,T$ be the path lengths from $i$ to $j$ through $A,B$ respectively.
+Set $d=d_{ij}$, $p=P-d$, $b=T-d$, so $d=1-(p+b)/2$. Write
+\[
+ g_v=P-d_{iv}-d_{vj}\quad(v\in A),\quad
+ G=\sum_{v\in A}g_v,\quad H=\sum_{w\in B}(T-d_{iw}-d_{wj}).
+\]
+All these savings are nonnegative.
+
+\begin{lemma}\label{lem:path}
+We have $G\ge mph$. The mean distance from either end to $A$
+is at most $1-b/2-h$.
+\end{lemma}
+\begin{proof}
+Let $v,w$ occur in this order from $i$ to $j$ through $A$ and let $q$
+be the length walked from $v$ to $w$. Put $U_v=d_{iv}$, $V_v=d_{vj}$
+and likewise for $w$. Bounding distances by the corresponding parts of
+the path gives
+\[
+ U_w-U_v\ge q-g_w,\qquad V_v-V_w\ge q-g_v .
+\]
+By Ptolemy and $d_{vw}\le q$,
+\[
+ dq\ge U_w V_v-U_v V_w
+ \ge qP-V_vg_w-(U_v+q)g_v.
+\]
+Now $2V_v\le P+d-g_v$ and $2(U_v+q)\le2(U_w+g_w)\le P+d+g_w$.
+The mixed terms cancel and $P+d=2-b\le2$, so
+$pq\le g_v+g_w$. Summing gives $(m-1)G\ge pW_A$.
+
+For the second assertion use the same two labels once more.
+This time
+\[
+ U_v+U_w\le2U_w-q+g_w\le P+d-q .
+\]
+Sum over pairs and divide by $m(m-1)$ for the bound from $i$.
+Reverse the path for the bound from $j$.
+\end{proof}
+
+\lead{The initial law.}
+Assume $KQ\le E$ for the three laws. Direct expansion yields
+\begin{equation}\label{eq:base}
+ (m+1)\big(KQ(\pi_0)-E\big)=(1+x)G+H+2b-u\le0.
+\end{equation}
+In particular $u\ge 2b+(m+1)hp$. If $h=0$, then
+$a=0$ and $u=-(m-1)y\le0$. Thus $u=y=G=H=b=0$,
+and \eqref{eq:base} gives equality for $\pi_0$.
+Suppose henceforth that $h>0$.
+
+\head{Lower and upper bounds on the cross distances}\label{sec:cross}
+To verify \eqref{eq:base} and see how a transfer affects it, write
+\begin{align*}
+ \frac{m+1}{m-1} KQ(\pi_r)
+ &=a f^2+y g^2+Xfg+f(P-G/m)+g(T-H/(m-1))+d,\\
+ D&=m(m-1)X+m^2a+(m-1)^2y+2m-b-G-H ,
+\end{align*}
+where $f=m+1-r$, $g=m+r$. Subtracting the value at $r=0$ from
+that at $r=\lambda$ in the first line gives
+\[
+ \lambda\left[X+2y-2u-p+b+G/m-H/(m-1)-\lambda(X-a-y)\right].
+\]
+Multiply this difference by $m-1$ and add it to \eqref{eq:base}.
+Since $(m-1)\lambda=(m+1)h$, Lemma~\ref{lem:path} absorbs the
+term $-(m+1)hp$ into $(1+x)G$. The remaining coefficient of $H$
+is $1-\lambda>0$. The transferred law must therefore satisfy
+\begin{equation}\label{eq:transfer}
+ X+2y-2u+b-\lambda(X-a-y)\le k,
+ \qquad k:=\frac{u-2b}{(m+1)h}.
+\end{equation}
+Here $u>0$, since $u=0$ would give $b=k=0$ and the left side
+would be at least $\lambda a>0$.
+
+Lemma~\ref{lem:path} and \eqref{eq:base} give $p\le k$.
+Also $u\le(m+1)\gamma h$ by \eqref{eq:t}, so $k\le\gamma$.
+Also $2u\le 2t\le T\le1+u/4$ gives $u\le4/7$ and $t\le4/7$.
+Write $s=k/\gamma$. Then $2b=u-(m+1)\gamma hs\le(1-s)u$. In particular $p+b\le s+2(1-s)/7\le1$,
+so $d\ge1/2$.
+
+\lead{Uniform sampling.}
+The third law gives a lower bound for the same cross distances,
+\[
+ \frac{4KD}{n^2}\le D-2\quad\Longrightarrow\quad
+ D\ge m(m+1)-\frac{m^2-1}{4m+5}.
+\]
+The second expansion above now yields
+\begin{equation}\label{eq:low}
+ X\ge X_0+\frac{b+G+H}{m(m-1)},\qquad
+ X_0=1-c-2h+xt,\qquad c=\frac{x(1+x)}{4+5x},
+\end{equation}
+using $\gamma y=h-xt$. The coefficient of $X$ in
+\eqref{eq:transfer} is positive, so we may insert $X_0$ there.
+
+\lead{Ptolemy across the paths.}
+Let $L\ge R$ be the mean distances from the two ends to $A$.
+Average Ptolemy's inequality for $d\,d_{vw}$ over independent
+uniform $v\in A$, $w\in B$. The two means to $B$ are at least $t$
+and sum to at most $T$. In the two products of means, the excess
+above $t$ is worth most when paired with $L$. Thus
+\[
+ dX\le L(T-2t)+(L+R)t
+ \le (1-b/2-h)(T-2t)+(P-ph)t
+\]
+by Lemma~\ref{lem:path} and $L+R=P-G/m$. Using
+$T-2t+pt=d(1-2t)+b(1-t)$ gives
+\begin{equation}\label{eq:high}
+ X\le1-t-h(1-2t)+\frac b2\left(1+\frac pd\right)
+        -\frac{bh(1-t)}d .
+\end{equation}
+Combining \eqref{eq:low} and \eqref{eq:high}, then using
+$p\le k$ and $d\ge1/2$, gives
+\begin{equation}\label{eq:forced}
+ (1+x-2h)t\le c+h+(1/2+k)b .
+\end{equation}
+
+\head{Excluding a nonconstant block}\label{sec:algebra}
+We have two incompatible requirements. Mass transfer needs a large
+value of $u$, while Ptolemy bounds $t=u+xh$ from above. In detail,
+putting $X_0$ in \eqref{eq:transfer} and collecting the terms in $u$
+gives
+\begin{equation}\label{eq:phi}
+ \Phi u\ge\Psi-k+b,\qquad
+ \begin{aligned}
+ \Phi&=2+x\ell+x\ell h(1+1/\gamma),\\
+ \Psi&=1-c+x(2+x)h-\ell h[1-c-(4-x^2)h].
+ \end{aligned}
+\end{equation}
+Here $y=(1+x)h-xu/\gamma$ and $\lambda=\ell h$.
+
+\lead{Five labels.}
+If $m=2$, then $y=0$, $t=2h$, $u=3t/4$, $b\le3t/8$ and
+$c=3/26$. Every side has length at least $t$, by minimality of $A$.
+From either end the two distances into $A$ are at most $P-2t$
+and $P-t$, respectively. Consequently
+\[
+ L\le\min(1-b/2-h,P-3t/2)=1-b/2-h-(t-p/2)_+ .
+\]
+Here $z_+=\max(z,0)$. Use this improvement in \eqref{eq:high}
+and retain $(b+G)/2\ge b/2+ph$ in \eqref{eq:low}. We obtain
+\[
+ t(1-t)+ph+(t-p/2)_+\,\frac{T-2t}{d}\le c+\frac{pb}{2d}.
+\]
+Since $b/(2d)\le h$ and $t\le2/5$ by \eqref{eq:average}, we get
+$t(1-t)\le c$, hence $t<1/6$. Now $(T-2t)/d\ge1-4t\ge t$ and
+$ph+t(t-p/2)_+\ge t^2$, so $t\le c+b$.
+But $k=1/2-4b/(3t)$, and \eqref{eq:phi} reads
+\[
+ 0\ge \frac{117t^2-346t+40}{104}+\left(1+\frac4{3t}\right)b .
+\]
+Replacing $-346t$ by $-346(c+b)$ still leaves a strictly positive
+right side, since $40-346c=1/13$ and $1+4/(3t)>346/104$.
+
+\lead{Seven or more labels.}
+Suppose $m\ge3$. Write $M=(m+1)h$, $f=1/4+k/2$ and
+$w=(1/3-x)s$. We have two bounds on the short-path saving,
+$2b=u-Mk$ and $2b\le(1-s)u$. Use the first when $k$ is small,
+giving more weight to the second as $s=k/\gamma$ grows. Their
+convex combination yields
+\[
+ 2b\le(1-ws)u-(1-w)Mk .
+\]
+Substituting in \eqref{eq:forced} gives $Ju\le Z$, where
+\[
+ J=1+x-2h-f(1-ws),\qquad
+ Z=c+(1-x-x^2+2xh)h-f(1-w)Mk .
+\]
+We have $J>0$. Indeed $h_0\le1/6+x/12$ and
+\[
+ f(1-ws)\le(1/4+s/2)(1-s^2/3)+3x/4\le5/8+3x/4.
+\]
+For $s\le3/4$ bound the first factor by $5/8$, and otherwise use
+$(3/4)(13/16)<5/8$. Thus $J\ge1/24+x/12$. Using $2b=u-Mk$
+in \eqref{eq:phi} and eliminating $u$ gives
+\begin{equation}\label{eq:scalar}
+ F:=J(\Psi-k-Mk/2)-(\Phi-1/2)Z\le0 .
+\end{equation}
+
+\clearpage
+\subsection*{A polynomial with positive coefficients}
+The following finite calculation proves $F>0$ on the entire range
+$m\ge3$, $0\le s\le1$, $0\le h\le h_0$. Set
+\[
+ m=3+q,\qquad s=\frac{r}{1+r},\qquad
+ h=h_0\,\frac{z}{1+z}
+\]
+and clear denominators by forming
+\[
+ \pp=216m^4(m-1)^2(2m+1)^3(4m+5)(1+r)^7(1+z)^3 F .
+\]
+This is a polynomial of degrees at most $(11,7,3)$ in $(q,r,z)$.
+Indeed the degrees of $F$ in $s,h$ are at most $4,3$.
+Before substituting for $h$, the possible powers of $m,m-1,4m+5$
+in the denominators of $J,Z,\Phi,\Psi$ are bounded respectively by
+\[
+ (2,0,0),\quad (3,0,1),\quad (1,2,0),\quad (2,1,1).
+\]
+Substitution for $h$ costs
+at most three factors of $2m+1$, and $F=O(m)$ at fixed $r,z$.
+The constant denominators in the two products in \eqref{eq:scalar}
+divide $12\cdot18$ and $6\cdot36$, respectively. The extra three
+powers of $1+r$ make the signs uniform.
+
+For each $[r^j z^k]\pp$, the table gives the smallest coefficient in
+$q$ from the constant term through its degree. The degree is $11$,
+except for the entries marked $*$, of degree $10$, and $\dagger$,
+of degree $8$.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+ $k\backslash j$&0&1&2&3&4&5&6&7\\
+\midrule
+0&$5184^*$&$27648^*$&$61056^*$&$72576^*$&$50112^*$&$19584^*$&$3456^*$&$2160^\dagger$\\
+1&$10656^*$&$51264^*$&1008&4704&8640&7776&3408&576\\
+2&$6720^*$&192&3168&12288&21120&18432&7968&1344\\
+3&$992^*$&192&2160&7584&12480&10656&4560&768\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent One way to reproduce this expansion is to evaluate $\pp$ on
+the integer grid $\{0,\ldots,11\}\times\{0,\ldots,7\}\times\{0,\ldots,3\}$.
+Along each axis of degree bound $d'$ in turn, replace a row
+$v_0,\ldots,v_{d'}$ by the ordinary coefficients of
+\[
+ \sum_{a=0}^{d'}\binom{X}{a}\Delta^a v_0,
+ \qquad \Delta v_i=v_{i+1}-v_i.
+\]
+This is Newton interpolation, exact by the degree bounds. The resulting
+array has $370$ positive entries and $14$ zeros. For example,
+at $q$-degree zero the coefficients of $1,z^3,r^7,r^7z^3$ are
+\[
+ 338063544,\qquad 75565656,\qquad 8668296,\qquad 101139624.
+\]
+
+After division by $(1+r)^7(1+z)^3$, each $r^jz^k$ becomes
+$s^j(1-s)^{7-j}(h/h_0)^k(1-h/h_0)^{3-k}$. The identity extends to
+the closed square. At least one corner term with $q$-degree zero,
+$j\in\{0,7\}$ and $k\in\{0,3\}$ is positive. This contradicts
+\eqref{eq:scalar} and proves Proposition~\ref{prop:three}.\hfill$\square$
+
+\head{Equality and a four-site example}\label{sec:equal}
+Assume $E=KC$ and $S=2$. The proposition and \eqref{eq:base}
+give $h=y=G=H=b=0$. Thus $A$ and $B$ are constant, $T=d$
+and $\pi_0$ maximises $Q$. Write $l_i,l_j$ for the distances from
+the $A$ site to the two ends and $z_i,z_j$ for those from the $B$
+site. Then $l_i+l_j=P$, $z_i+z_j=T$.
+
+The law $\pi_0$ is positive, so transferring a small amount of mass
+in either direction between any two labels shows that all weighted
+distance sums coincide. Comparing $A$ with $B$ and then either end
+with $B$ gives
+\[
+ mX+P=(m+1)X+T,\qquad
+ (m+1)l_i+m z_i+d=(m+1)X+T,
+\]
+and the analogous relation at $j$. Hence $P-T=X$ and
+$l_i=X-mz_i/(m+1)$, likewise at $j$. Ptolemy now gives
+\[
+ TX\le l_i z_j+l_j z_i=TX-\frac{2m}{m+1}z_i z_j .
+\]
+One end therefore belongs to $B$. Adding the equations for $l_i,l_j$
+gives
+\[
+ P=2X-\frac{m}{m+1}T,\qquad X=\frac{2m+1}{m+1}T.
+\]
+Since $P+T=2$, we have $T>0$. This gives the list of Theorem~\ref{th:main}.
+
+Conversely, use distances $2m+1,m+1,m+1$. They are realised by
+a tripod with legs $(2m+1)/2,(2m+1)/2,1/2$. In site masses $v_j$,
+the objective is $\sum_j4a_jv_j(1-v_j)$ for these leg lengths $a_j$.
+It is strictly concave and stationary on the simplex at the masses
+in Theorem~\ref{th:main}. Substitution gives $C=4(m+1)^2/(2m+3)$.
+Counting gives $E=(m^2-1)(2m+3)=KC$, proving the theorem.\hfill$\square$
+
+\lead{Four sites.}
+For $0<\alpha,\beta\le1/2$ consider the list
+\begin{equation}\label{eq:example}
+ a^m,\ X,\ b^{m-1},\ Y
+\end{equation}
+on the four sites in the following table.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+ & $a$ & $b$ & $X$ & $Y$\\
+\midrule
+$a$ & $0$ & $1$ & $1-\alpha$ & $1-\beta$\\
+$b$ & & $0$ & $\alpha$ & $\beta$\\
+$X$ & & & $0$ & $\alpha+\beta-2\alpha\beta$\\
+$Y$ & & & & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The triangles follow from
+$|\alpha-\beta|\le d(X,Y)\le\alpha+\beta\le1$.
+The largest opposite product is the sum of the other two. This
+Ptolemaic family has $S=2$ and $D=m(m+1)-2\alpha\beta$.
+For $\alpha=\beta=1/2$ see \cite[p.~1]{FLS}. The upper endpoint
+for $d(X,Y)$ occurs in \cite[(4.2)]{Wang}.
+
+Take $\alpha=\beta=t=(m-1)/(4m)$. For Tomar's law $\nu_i$ with
+one distinguished label $i$ as in Section~\ref{sec:laws}, expansion
+gives, with $R_i=\sum_j d_{ij}$,
+\[
+ m^2(KQ(\nu_i)-E)=m^2 S-D-(m-1)R_i.
+\]
+The row sums on $a,b,X,Y$ are $m+1-2t,m+2t,m+t-2t^2,m+t-2t^2$.
+The right side is largest at $X,Y$, where it is
+$-(m-1)^2/(8m)$. Thus every distinguished-label law falls short.
+The family also gives sharp examples for Theorem~\ref{th:stab}.
+
+\head{Stability at fixed perimeter}\label{sec:stab}
+The uniform law in Section~\ref{sec:cross} brings in the classical
+all-pairs perimeter bound \cite{Dum,Luko,Tomar}. Keep $S=2$ and put
+\[
+ \delta=m(m+1)-D .
+\]
+Route each unordered pair along the unique arc with at most $m$ edges.
+For $1\le k\le m$ let $\delta_k$ be the sum, over all starts, of
+the lengths of the $k$-edge paths minus their endpoint distances.
+Each edge occurs $k$ times, so
+$\delta=\sum_{k=1}^m\delta_k\ge0$. In particular the saving of
+any single path of at most $m$ edges is at most $\delta$.
+
+The equality problem for this deficit differs from that for
+\eqref{eq:main}. Measure total displacement by summing the distances
+travelled by individual labels. Let $T_0$ be the minimum cost to
+make two consecutive blocks of sizes $m,m+1$ constant, with the
+choice of cyclic shift and of the two target sites free. For $T_1$
+require consecutive constant blocks of sizes $m,m$ and leave the
+remaining label in place. In both definitions take the centres from
+the original list. Clearly $T_1\le T_0$.
+
+\begin{theorem}\label{th:stab}
+For Ptolemaic lists of perimeter two and every $m\ge2$,
+\[
+ T_1=O(\sqrt\delta),\qquad T_0=O(1+\sqrt\delta).
+\]
+For $0\le\delta\le10^{-5}$, uniformly in $m$,
+\begin{equation}\label{eq:asymp}
+ T_1\le\sqrt{\delta/2},\qquad
+ T_0\le\tfrac12+68\delta.
+\end{equation}
+The assignments witnessing these upper bounds can use centres at
+distance $1-O(\delta/m^2)$. Both global orders are optimal.
+For each positive $\delta$ in this range, equality for $T_1$ holds
+precisely on \eqref{eq:example} with $\alpha=\beta=\sqrt{\delta/2}$,
+up to cyclic shift, reversal and relabelling of sites.
+Other examples give $T_0=1/2+\delta$.
+
+At $\delta=0$ the lists are exactly two constant blocks of size $m$
+at distance one and a singleton on their metric segment, including
+the endpoints.
+\end{theorem}
+
+\begin{lemma}\label{lem:overlap}
+If $M_L$ is the greatest length of $L$ consecutive edges, then
+$\delta\ge\lfloor L^2/2\rfloor(1-M_L)$ for $2\le L\le m$.
+\end{lemma}
+\begin{proof}
+Take two $k$-edge paths, $k=m-j$, with $s=L-1-2j>0$ common
+edges. Thus $s<k$. Write the four successive lengths as $a,p,c,q$,
+with $a$ the overlap, $c$ the opposite gap of $L$ edges, and
+$U=a+p$, $V=a+q$ the path lengths. Let $e,f$ be the two savings.
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.62cm,font=\small]
+\draw[thick] (-4,1)--node[above]{$a$} (4,1)--node[right]{$p$}
+ (4,-1)--node[below]{$c$}(-4,-1)--node[left]{$q$}cycle;
+\draw[densely dashed,muted] (-4,1)--node[pos=.27,fill=white,inner sep=1.5pt]{$U-e$}(4,-1);
+\draw[muted] (4,1)--node[pos=.27,fill=white,inner sep=1.5pt]{$V-f$}(-4,-1);
+\foreach \x in {-4,4}{\foreach \y in {-1,1}{\fill (\x,\y) circle (1.75pt);}}
+\end{tikzpicture}
+\end{center}
+\noindent Ptolemy gives $(U-e)(V-f)\le ac+pq$. Complementary paths give
+$U\le1+e/2$ and $V\le1+f/2$. Hence
+\[
+ 2a(1-c)=UV-ac-pq\le Uf+Ve-ef\le e+f.
+\]
+Rotate this pair through the cycle. Each path occurs twice, and the
+overlap lengths sum to $2s$, so $\delta_{m-j}\ge2s(1-M_L)$.
+Sum over $j\ge0$ with $s>0$, using $\sum_j2s=\lfloor L^2/2\rfloor$.
+\end{proof}
+
+\head{Two long runs of small diameter}\label{sec:runs}
+We first locate two runs at each of several scales. This permits a
+bound on total displacement without multiplying a single diameter
+estimate by the number of labels.
+
+For $m\ge16$ and $2\le k\le k_1=\lfloor m/8\rfloor$ take a longest $k$-edge
+interval $I$. Immediately before and after it take the stretches
+of $m-2k$ edges.
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.7cm,font=\small]
+\draw (-8,0)--(8,0);
+\draw[line width=1.7pt] (-2,0)--(2,0);
+\foreach \i in {-8,-2,2,8}{\draw (\i,.15)--(\i,-.15);}
+\node[above=2pt] at (0,0){$I$};
+\node[below=2pt] at (0,0){$k$ edges};
+\foreach \i in {-5,5}{\node[above=2pt] at (\i,0){$m-2k$ edges};}
+\draw[muted,densely dashed] (-8,-.35)--(-8,-.95)--(-2,-.95)--(-2,-.35);
+\draw[muted,densely dashed] (2,-.35)--(2,-.95)--(8,-.95)--(8,-.35);
+\foreach \i in {-5,5}{\node[below=1pt] at (\i,-.95){$m-2k+1$ labels};}
+\end{tikzpicture}
+\end{center}
+\noindent Either stretch together with $I$ has length at most
+$1+\delta/((k+1)(k+2))$. Indeed, if this path has length
+$1+e>1$, every extension by at most $k$ edges in total at the two
+ends saves at least $2e$ against its chord, by taking the
+complementary path. There are $(k+1)(k+2)/2$ such paths, all
+distinct and of at most $m$ edges.
+
+By Lemma~\ref{lem:overlap} the two stretches therefore give disjoint
+runs, each with $m-2k+1$ labels and internal path length at most
+\begin{equation}\label{eq:runs}
+ \delta\left(\frac1{\lfloor k^2/2\rfloor}
+                  +\frac1{(k+1)(k+2)}\right)\le\frac{4\delta}{k^2}.
+\end{equation}
+At $k=k_1$ choose the $\lfloor m/4\rfloor$ labels in each run nearest
+to $I$. All paths connecting these two sets via $I$ use at most $m$
+edges, and one of them saves at most $\delta/\lfloor m/4\rfloor^2$.
+Subtracting the diameters of the runs shows that every cross distance
+at this scale is at least
+\[
+ 1-\frac{\delta}{\lfloor k_1^2/2\rfloor}
+   -\frac{\delta}{\lfloor m/4\rfloor^2}
+   -\frac{8\delta}{k_1^2}\ \ge\ 1-\frac{12\delta}{k_1^2}.
+\]
+
+\lead{The global estimates.}
+For now suppose $\delta\ge10^{-5}$. Take
+$k_0=\max(2,\lceil20\sqrt\delta\rceil)$. If $k_0>k_1$,
+then $m=O(\sqrt\delta)$, so the conclusions follow from the
+diameter bound one, enlarging the absolute constants if necessary.
+
+Otherwise, choose representatives $a,b$ in the two runs at $k_1$.
+They are at distance at least $1-12\delta/k_1^2>9/10$.
+At each $k_0\le k\le k_1$ both runs have diameter at most $1/100$.
+Each meets a run at $k_1$ by cardinality and cannot meet both by
+separation. The two cannot meet the same one, since together they
+omit fewer labels than the size of the other run at $k_1$.
+Thus each run lies within $8\delta/k^2$ of its corresponding
+representative, and the assignments agree on overlaps.
+
+Extend the runs at $k_0$ to consecutive blocks of sizes $m,m+1$.
+This is possible by distributing the $4k_0-1$ omitted labels in
+the two gaps, taking $2k_0-1$ next to the first run and the rest
+next to the second. At each scale $k$ at most $4k_0+4k$ labels
+can have cost above $8\delta/k^2$, by intersecting the unions of
+the runs at $k$ and $k_0$. In decreasing order of cost, rank
+$j\ge 10k_0$ therefore costs $O(\delta/j^2)$, by taking
+$k=\min(k_1,\lfloor j/10\rfloor)$. Here $k\ge j/32$ since
+$k_1\ge (m-7)/8\ge(2m+1)/32$ and $j\ge20$. Summing gives $O(k_0+\delta/k_0)=O(\sqrt\delta)$. Freeing a boundary label gives
+the same bound for $T_1$.
+
+\head{The sharp small-deficit constant}\label{sec:local}
+Suppose $0\le\delta\le10^{-5}$. By Lemma~\ref{lem:overlap} a
+two-edge path through a label $X$ has length at least $1-\delta/2$.
+On either side take the adjacent $m-2$ edges. Each such stretch has
+length at most $\delta$, since adjoining it to the two edges gives
+a path of length at most $1+\delta/2$. The two runs of $m-1$ labels
+leave three exceptional labels, in the order $A',X,B,Y,Z$.
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.92cm,font=\small]
+\draw[muted,densely dashed] (-5,-1)--(5,-1);
+\draw (-5,-1)--(-5,.55)--(-1,.55)--(0,1.1)--(1,.55)--(5,.55)--(5,-1);
+\draw[line width=1.5pt] (-5,.55)--(-1,.55) (1,.55)--(5,.55);
+\foreach \i in {-1,1}{\fill (\i,.55) circle (2pt);}
+\foreach \i in {-5,5}{\fill (\i,-1) circle (2pt);}
+\fill (0,1.1) circle (2pt);
+\node[above=1pt] at (0,1.1){$X$};
+\node[left=1pt] at (-5,-1){$Z$}; \node[right=1pt] at (5,-1){$Y$};
+\node[above=2pt] at (-3,.55){$A'$}; \node[above=2pt] at (3,.55){$B$};
+\node[below=1pt] at (-1,.55){$a$}; \node[below=1pt] at (1,.55){$b$};
+\node[below=2pt,muted] at (0,-1){The edge opposite $X$ in the cyclic order};
+\end{tikzpicture}
+\end{center}
+\noindent Orient the cycle so the longer edge at $X$ leads towards $A'$.
+Let $a,b$ be its neighbours in $A',B$ respectively. Then
+$d(a,b)\ge1-3\delta/2$ and $l=d(a,X)\ge1/2-\delta/4$.
+Put $v=d(a,Z)$. The path from $X$ to $Z$ through $A'$ has $m$
+edges and saves at most $\delta$. Each path from $a$ to $b$ has
+length at most $1+3\delta/2$. Ptolemy gives
+\[
+ (1-3\delta/2)(l+v-\delta)
+ \le d(a,b)d(X,Z)
+ \le l(1+3\delta/2-v)+v(1+3\delta/2-l).
+\]
+Thus $2lv\le\delta+3\delta(l+v)\le7\delta$, so $v\le8\delta$.
+Prepend $Z$ to $A'$ to make a run $A$ of size $m$.
+Both $A$ and $B$ have diameter at most $9\delta$ and every cross
+distance is at least $1-12\delta$.
+
+\lead{The endpoint.}
+There is also a route to the zero case from \cite[Theorem 11,
+(5.2)--(5.4)]{Wang}. At $\delta=0$, put $y_i=d_{i,i+m}$.
+All short arcs attain their chords, so $\sum_i y_i=2m$ and
+$D-m\sum_i y_i+m(m-1)=0$. In step-$m$ order the cited identities
+give $(1-y_i)(1-y_j)=0$ for nonincident edges. The nonzero
+$1-y_i$ therefore lie on at most two adjacent edges.
+Since $d_{i-1,i}=(1-y_i)+(1-y_{i+m})$, this gives the two blocks
+and the singleton. We need quantitative control for $\delta>0$.
+
+\lead{Where the deficit is spent.}
+Write the cyclic order as $A_1,\ldots,A_m,X,B_1,\ldots,B_{m-1},Y$.
+For indexing set $B_0=X$, $B_m=Y$. Let $e$ be the saving of the
+$m$-edge path from $X$ to $Y$ and $\epsilon=\delta-e$. We will pay
+for motion within the runs using only savings from the other paths.
+
+\clearpage
+\lead{Pairing the paths.}
+For $1\le i\le\lfloor m/2\rfloor$, let $U_i$ be the sum of the internal
+lengths of $A_i,\ldots,A_{m+1-i}$ and $B_i,\ldots,B_{m-i}$. Put
+$W=\sum_i U_i$. Each internal edge occurs as often as the smaller
+number of labels on its two sides in its run. Thus $W$ bounds the
+total cost of moving both runs to their respective middle labels.
+
+Pair forward $m$-edge paths by their starts. Each pair has an
+overlap of $2i-1$ edges and an opposite gap of $2i$ edges.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Starts & Overlap & Opposite gap\\
+\midrule
+$A_i,A_{m+1-i}$ & $A_{m+1-i}\to B_{i-1}$ & $B_{m-i}\to A_i$\\
+$B_i,B_{m+1-i}$ & $B_{m+1-i}\to A_i$ & $A_{m+1-i}\to B_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Indeed the paths from $A_j,B_j$ end at $B_{j-1},A_j$.
+All $4\lfloor m/2\rfloor$ starts are distinct and none is $X$.
+The two gaps have total length $2-U_i$. If both overlaps have
+length at least $L>0$, applying $2a(1-c)\le f+g$ from the proof
+of Lemma~\ref{lem:overlap} to each pair with savings $f,g$ gives
+\begin{equation}\label{eq:paired}
+ U_i\le \frac{\text{sum of the four savings}}{2L}.
+\end{equation}
+For $i\ge2$ both overlaps join opposite runs, so take
+$L=1-12\delta$. Also $U_1\le11\delta$, since the edge from $Z$
+to the first label of $A'$ has length at most $9\delta$. Hence
+$W\le11\delta+\epsilon/(2-24\delta)\le12\delta$.
+
+\lead{Choosing the centres.}
+For $m<16$ choose middle labels $a,b$ of $A,B$. For $m\ge16$
+use the two runs from Section~\ref{sec:runs} at $k_1$.
+Each meets just one of $A,B$ by size and separation, and they
+meet different ones. Each intersection contains at least
+$m-2k_1-1>m/2$ labels. Choose $a,b$ in these intersections,
+nearest in distance to their respective middle labels. On a run
+of $N$ labels contributing $W_*$ to $W$, the new centre lies within
+$2W_*/N$ of the middle label by averaging. In both cases the cost
+on $A,B$ is at most $3W$, and $d=d(a,b)=1-O(\delta/m^2)$.
+
+\lead{The exceptional labels.}
+Let $r\le s$ be the distances from $X,Y$ to $b$, in increasing order.
+Each arc from $a$ to $b$ has length at most $2-d$, and
+$d(X,Y)\ge r+s-e$. Applying Ptolemy to $a,X,b,Y$ gives
+\begin{equation}\label{eq:arms}
+ d(r+s-e)\le(2-d)(r+s)-2rs,\qquad
+ 2rs\le de+2(1-d)(r+s).
+\end{equation}
+
+\clearpage
+\noindent For $s>1/4$, use $d\ge1-12\delta$ to get $r\le26\delta$.
+Absorb the nearer label into $B$ and leave the other in place.
+The total cost is at most $62\delta$, strictly below $\sqrt{\delta/2}$
+for positive $\delta\le10^{-5}$.
+
+For $s\le1/4$, the two overlaps at $i=1$ have lengths
+$d(A_m,X)\ge1/2-\delta/4$ and $d(Y,A_1)\ge1-12\delta-s$.
+Now $L=0.49$ works throughout \eqref{eq:paired}, so $W\le2\epsilon$.
+Both gaps at $i=1$ have two edges and differ from the path
+$X\to Y$, even for $m=2$. Each saves at most $\epsilon$, so its
+length is at most $1+\epsilon/2$ and hence at least
+$1-U_1-\epsilon/2$. Each arc between $a,b$ contains one such gap.
+The arc with at most $m$ edges also differs from $X\to Y$ and
+saves at most $\epsilon$. Consequently
+\[
+ d\ge1-U_1-3\epsilon/2\ge1-4\epsilon,\qquad
+ 2rs\le e+16\epsilon s
+\]
+by \eqref{eq:arms}. If $s\le\sqrt{e/2}$, use $r\le s$.
+Otherwise divide by $2s$ to get $r\le\sqrt{e/2}+8\epsilon$.
+Including both runs costs at most $\sqrt{e/2}+14\epsilon$.
+For $\delta>0$,
+\[
+ \sqrt{\delta/2}-\sqrt{e/2}
+ =\frac{\epsilon}{\sqrt{2}(\sqrt\delta+\sqrt e)}
+ \ge\frac{\epsilon}{2\sqrt{2\delta}} .
+\]
+The last coefficient exceeds $14$, so equality for $T_1$ requires
+$\epsilon=W=0$ and $d=1$. Then $T_1\le r\le s$ and $2rs\le\delta$
+force $r=s=\sqrt{\delta/2}$. Both arcs have length one, giving
+$d(a,X)=d(a,Y)=1-r$ and $d(X,Y)=2r-\delta$. This is precisely
+\eqref{eq:example} with $\alpha=\beta=r$.
+
+For $T_0$, absorb both labels into $B$ if $s\le1/4$.
+Otherwise absorb the nearer into $B$ and send the farther to the
+nearer centre for at most $(1+12\delta)/2$. These assignments
+preserve cyclic order and give \eqref{eq:asymp}, since $3W\le36\delta$.
+At $\delta=0$ the two constant blocks are at distance one and the
+perimeter puts the singleton on their metric segment. Conversely
+such a list has $D=m^2+m$ by counting.
+
+\clearpage
+\lead{Sharpness.}
+Use \eqref{eq:example}, where $\delta=2\alpha\beta$. First let
+$\alpha=\beta=\sqrt{\delta/2}$. Only one site occurs $m$ times,
+so one of the two $m$-blocks must contain different sites. Its
+cost is at least their distance, which is at least $\alpha$.
+Absorbing $X$ into the $b$ block attains this bound.
+
+For the binary target let $\alpha=1/2$, $\beta=\delta$.
+A block containing both $a,b$ costs at least one. Otherwise the
+copies of each of $a,b$ stay together, in different blocks. If
+$X,Y$ join separate blocks, the two triangle inequalities give
+cost at least $1/2+\delta$. If they join the same block, it
+must be the $b$ block. For $m\ge3$ pair each with a different
+copy of $b$ to obtain the same bound. For $m=2$ the block is $b,X,Y$. Even for a centre $O$ in any
+Ptolemaic extension, put $x=d(O,X)$ and $z=d(O,b)+d(O,Y)\ge\delta$.
+Ptolemy gives
+\[
+ 1-d(O,b)\le d(O,a)\le d(O,Y)+2(1-\delta)x.
+\]
+It follows that $x+z\ge [1+(1-2\delta)z]/[2(1-\delta)]\ge1/2+\delta$.
+Sending both to $b$ attains the bound.
+
+For the global order use the binary list $a^{m-r}b^{m+1+r}$
+with $d(a,b)=1$.
+For $1\le r\le(m-1)/2$ its deficit is $r(r+1)$
+and $T_0=T_1=r$. Indeed, one block of each type requires at least
+$r$ copies of $b$ to move to $a$, and using $b$ twice would move
+at least $m-r-1\ge r$ copies of $a$. Using $a$ twice costs still
+more. The bound is attained by moving the first $r$ copies of $b$
+to $a$. This completes the proof of Theorem~\ref{th:stab}.\hfill$\square$
+
+\medskip
+Both small-deficit examples therefore retain their exact costs
+when centres are allowed anywhere in a Ptolemaic extension.
+
+\lead{Verification.}
+The \href{https://github.com/macklpgr/ptolemaic-odd-cycles/tree/v1}{supplement}
+gives exact code for the coefficient table in Section~\ref{sec:algebra}.
+It includes a Lean proof of Theorem~\ref{th:main} for every $m\ge2$.
+The formal proof handles five labels separately, uses five fixed-size
+polynomial certificates for $3\le m\le7$ and rational interval bounds for
+$m\ge8$. The stability argument is a written proof.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{Dum}
+A.~Dumitrescu.
+\href{https://doi.org/10.20382/jocg.v4i1a4}{Metric inequalities for polygons}.
+\emph{Journal of Computational Geometry} \textbf{4} (2013), 79--93.
+
+\bibitem{FLS}
+T.~Foertsch, A.~Lytchak and V.~Schroeder.
+\href{https://doi.org/10.1093/imrn/rnm100}{Nonpositive curvature and the Ptolemy inequality}.
+\emph{International Mathematics Research Notices} (2007), rnm100.
+\href{https://doi.org/10.1093/imrn/rnm160}{Erratum}, rnm160.
+
+\bibitem{CAT}
+M.~Grenfell.
+\href{https://hexagonmath.org/2612.02946v1}{Odd cycle complements in CAT(0) spaces}.
+Hexagon 2612.02946v1 (2026).
+
+\bibitem{Sites}
+M.~Grenfell and L.~K\"obis.
+\href{https://github.com/macklpgr/odd-cycle-site-bounds/tree/v1}{Sharp site bounds for odd cycles}.
+Preprint, version 1 (2026).
+
+\bibitem{Jiang}
+W.~Jiang.
+\href{https://github.com/WenJ234/graph-tensor-asymptotic-rank/blob/7968fb34832208ef31d760e00b79af1331724ecf/c5/C5-asymptotic-rank-Wen-Jiang.pdf}{The exact asymptotic rank exponent of the five-cycle graph tensor}.
+Preprint (2026).
+
+\bibitem{Luko}
+G.~L\"uk\H{o}.
+\href{https://doi.org/10.4171/EM/215}{On the mean length of the diagonals of an $n$-gon}.
+\emph{Elemente der Mathematik} \textbf{68} (2013), 28--32.
+
+\bibitem{Tomar}
+T.~S.~Tomar.
+\href{https://hexagonmath.org/2612.00226v5}{Euclidean prices for tensors and graphs}.
+Hexagon 2612.00226v5 (2026).
+
+\bibitem{Wang}
+Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao.
+\href{https://arxiv.org/abs/2611.37796v1}{Three-block bounds for the asymptotic rank of weighted graph tensors}.
+arXiv:2611.37796v1 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
