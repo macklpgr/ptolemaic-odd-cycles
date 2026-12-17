@@ -2,7 +2,7 @@
 
 Mack Grenfell · 17 December 2026
 
-[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Exact coefficient check](checks/coefficients.py) · [Lean proof for all lengths](lean/README.md)
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Exact coefficient check](checks/coefficients.py) · [Lean proof for all lengths](lean/README.md) · [Citation](#citation)
 
 For $n=2m+1$ labels, $m\ge2$, write $E$ for the sum of distances between nonconsecutive labels and $C$ for twice the largest expected distance between two independent samples from the same probability distribution. Theorem 1 gives the sharp Ptolemaic bound
 
@@ -55,3 +55,15 @@ printf 'Rebuilt paper in %s/main.pdf\n' "$out"
 ```
 
 Verify the supplied files with `shasum -a 256 -c SHA256SUMS`. Builds on different TeX installations may differ at the byte level.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *Odd cycle complements in Ptolemaic spaces*. Preprint, 2026. [hexagon:2612.03153v1](https://hexagonmath.org/2612.03153v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[GitHub v1](https://github.com/macklpgr/ptolemaic-odd-cycles/releases/tag/v1) · [Source and checks at `433824f7d90c`](https://github.com/macklpgr/ptolemaic-odd-cycles/tree/433824f7d90cbc8d934acc9fed78dfaa8ce55664) · [Original release PDF](https://github.com/macklpgr/ptolemaic-odd-cycles/releases/download/v1/ptolemaic-odd-cycles.pdf)
+
+SHA-256 of the release PDF
+
+`84c1876e50992fc8fa1d8f9ade371f345cbf65fb9c9a439f85d9fbf0307e7a98`

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
+title: "Verification files for Odd cycle complements in Ptolemaic spaces"
+authors:
+  - family-names: "Grenfell"
+    given-names: "Mack"
+    orcid: "https://orcid.org/0009-0009-6690-5121"
+version: "v1"
+date-released: "2026-12-17"
+commit: "433824f7d90cbc8d934acc9fed78dfaa8ce55664"
+url: "https://github.com/macklpgr/ptolemaic-odd-cycles/releases/tag/v1"
+preferred-citation:
+  type: generic
+  title: "Odd cycle complements in Ptolemaic spaces"
+  authors:
+    - family-names: "Grenfell"
+      given-names: "Mack"
+      orcid: "https://orcid.org/0009-0009-6690-5121"
+  year: 2026
+  date-published: "2026-12-17"
+  version: "v1"
+  url: "https://hexagonmath.org/2612.03153v1"
+  notes: "Preprint, hexagon:2612.03153v1. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
