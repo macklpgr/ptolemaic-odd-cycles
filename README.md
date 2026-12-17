@@ -40,6 +40,10 @@ python3 -B checks/identities.py
 
 The [Lean supplement](lean/README.md) proves the main inequality and the equality classification for every $m\ge2$, starting with a periodic distance table. It treats five labels directly, uses five fixed-size polynomial certificates for $3\le m\le7$ and the interval proof from seventeen labels on. The [build record](lean/CHECKS.txt) covers 27 modules and 288 named results. The single all-length polynomial calculation, four-site example and stability theorem are outside this formalization. The Python checks above do not certify those geometric arguments.
 
+### Independent finite tests
+
+Run `python3 -B checks/windows.py` with assertions enabled. This separate implementation uses integer distances and checks every tied minimum window. It also constructs 13 examples on five sites in which only the transferred law succeeds among the three tests. The displacement checks include 928 small-deficit examples, 66 at the exact cutoff. These computations test the arguments in the manuscript on particular inputs.
+
 ## Rebuilding the paper
 
 Use pdfLaTeX with geometry, Palatino (mathpazo), Latin Modern, the AMS packages, booktabs, microtype, TikZ and hyperref. The diagrams and references are in the source. The tested build used pdfTeX 1.40.29 from TeX Live 2026.
